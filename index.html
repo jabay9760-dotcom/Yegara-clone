@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yegara HOST – Web Hosting in Ethiopia</title>
+<meta name="description" content="Yegara (የጋራ) Web Host: unlimited NVMe storage, free .com domain, free SSL and daily backups for Ethiopian websites.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Figtree:wght@400;500;600&family=Noto+Sans+Ethiopic:wght@500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#14231b; --muted:#4d5f55; --green:#0e6b4a; --green-d:#094d35; --gold:#e9b422;
+  --bg:#f5f8f6; --card:#ffffff; --line:#d5dfd9;
+  --display:"Bricolage Grotesque","Noto Sans Ethiopic",system-ui,sans-serif;
+  --body:"Figtree","Noto Sans Ethiopic",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--body);color:var(--ink);background:var(--bg);line-height:1.6;font-size:1rem}
+img,svg{max-width:100%}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,100% - 2.5rem);margin-inline:auto}
+section{padding:4.5rem 0}
+h1,h2,h3{font-family:var(--display);line-height:1.1;letter-spacing:-.02em}
+h2{font-size:clamp(1.8rem,4vw,2.6rem);margin-bottom:.75rem}
+.lead{color:var(--muted);max-width:60ch;margin-bottom:2.5rem}
+.btn{display:inline-block;padding:.85rem 1.6rem;border-radius:999px;background:var(--gold);color:var(--ink);font-weight:600;text-decoration:none;border:2px solid var(--gold);transition:background .15s}
+.btn:hover{background:#f5c94a}
+.btn.alt{background:transparent;border-color:currentColor}
+.btn.alt:hover{background:rgba(255,255,255,.12)}
+
+/* header */
+header{background:var(--green-d);color:#fff;position:sticky;top:0;z-index:10}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.9rem 0}
+.logo{font-family:var(--display);font-weight:800;font-size:1.4rem;text-decoration:none}
+.logo small{font-family:var(--display);font-weight:500;color:var(--gold);margin-left:.4rem;font-size:1rem}
+nav ul{list-style:none;padding:0;display:flex;gap:1.4rem;flex-wrap:wrap;align-items:center}
+nav a{text-decoration:none;font-weight:500}
+nav a:hover{color:var(--gold)}
+nav .btn{padding:.5rem 1.1rem}
+
+/* hero */
+.hero{background:var(--green);color:#fff;padding:5rem 0}
+.hero .wrap{display:grid;gap:3rem;grid-template-columns:1.2fr 1fr;align-items:center}
+.hero h1{font-size:clamp(2.4rem,6vw,4.2rem);font-weight:800;margin-bottom:1.2rem}
+.hero p{max-width:48ch;margin-bottom:1.8rem;color:#dbece3}
+.hero .actions{display:flex;gap:.8rem;flex-wrap:wrap}
+.spot{background:var(--card);color:var(--ink);border-radius:20px;padding:2rem;border-top:8px solid var(--gold)}
+.spot .tag{display:inline-block;background:var(--gold);font-weight:600;font-size:.85rem;padding:.15rem .7rem;border-radius:999px}
+.spot h3{font-size:1.6rem;margin:.7rem 0 .2rem}
+.price{font-family:var(--display);font-size:2.6rem;font-weight:800;color:var(--green)}
+.price small{font-size:1rem;font-weight:500;color:var(--muted)}
+.spot ul{margin:1rem 0 1.4rem}
+
+ul.ticks{list-style:none;padding:0}
+ul.ticks li{padding:.3rem 0 .3rem 1.7rem;position:relative}
+ul.ticks li::before{content:"";position:absolute;left:0;top:.75rem;width:.9rem;height:.5rem;border-left:3px solid var(--green);border-bottom:3px solid var(--green);transform:rotate(-45deg) translateY(-50%)}
+
+/* track record */
+.record{background:var(--card);border-bottom:1px solid var(--line)}
+.record .wrap{display:grid;grid-template-columns:1fr 1.4fr;gap:3rem;align-items:start}
+.record p{color:var(--muted)}
+.sectors{display:flex;flex-wrap:wrap;gap:.6rem;align-content:flex-start}
+.sectors span{border:1.5px solid var(--green);border-radius:999px;padding:.35rem 1rem;font-weight:500;color:var(--green-d)}
+ /* plans */
+.plans{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;align-items:stretch}
+.plan{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:2rem;display:flex;flex-direction:column}
+.plan.pop{border:3px solid var(--green);position:relative}
+.plan.fast{background:var(--ink);color:#fff;border-color:var(--ink)}
+.plan.fast .price{color:var(--gold)}
+.plan.fast .price small,.plan.fast p{color:#b8c9bf}
+.plan.fast ul.ticks li::before{border-color:var(--gold)}
+.plan h3{font-size:1.5rem}
+.plan>p{color:var(--muted);margin:.4rem 0 1rem;min-height:3.2rem}
+.badge{position:absolute;top:-1rem;left:1.5rem;background:var(--green);color:#fff;font-weight:600;font-size:.85rem;padding:.2rem .9rem;border-radius:999px}
+.plan.fast .badge{background:var(--gold);color:var(--ink)}
+.plan .btn{margin:1.2rem 0 1.4rem;text-align:center}
+.plan.fast .btn:hover{background:#f5c94a}
+.plan ul{margin-top:auto}
+.plan .specs{border-top:1px solid var(--line);margin-top:1rem;padding-top:1rem;font-size:.95rem;color:var(--muted)}
+.plan.fast .specs{border-color:#34473c;color:#b8c9bf}
+.plan .specs li{padding:.15rem 0}
+
+/* video */
+.video{background:var(--green-d);color:#fff}
+.video .wrap{display:grid;grid-template-columns:1fr 1fr;gap:3rem;align-items:center}
+.video p{color:#c9dfd3;margin-bottom:1.5rem}
+.player{aspect-ratio:16/9;border-radius:16px;background:#0c3a29;display:grid;place-items:center;border:2px solid #1e6a4b;cursor:pointer}
+.player span{width:76px;height:76px;border-radius:50%;background:var(--gold);display:grid;place-items:center}
+.player span::after{content:"";border-left:22px solid var(--ink);border-top:13px solid transparent;border-bottom:13px solid transparent;margin-left:6px}
+
+/* contact */
+.contact{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.contact div{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem}
+.contact h3{font-size:1.25rem;margin-bottom:.4rem}
+.contact p{color:var(--muted);margin-bottom:1rem}
+.contact strong{font-family:var(--display);font-size:1.4rem}
+
+/* guides */
+.guides{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+.guides a{display:flex;flex-direction:column;gap:.6rem;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.6rem;text-decoration:none}
+.guides a:hover{border-color:var(--green)}
+.guides h3{font-size:1.2rem}
+.guides p{color:var(--muted);font-size:.95rem}
+.guides .who{margin-top:auto;font-size:.9rem;font-weight:600}
+.guides .who small{display:block;font-weight:400;color:var(--muted)}
+
+/* faq */
+.faq{background:var(--card)}
+.faq details{border-bottom:1px solid var(--line);padding:1.1rem 0;max-width:820px}
+.faq summary{font-family:var(--display);font-weight:700;font-size:1.2rem;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:1rem}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";color:var(--green);font-size:1.5rem;line-height:1}
+.faq details[open] summary::after{content:"–"}
+.faq details p{margin-top:.7rem;color:var(--muted)}
+
+/* features */
+.features{display:grid;grid-template-columns:repeat(3,1fr);gap:2.2rem 2rem}
+.features h3{font-size:1.2rem;margin-bottom:.4rem;padding-top:.8rem;border-top:4px solid var(--gold)}
+.features p{color:var(--muted)}
+
+/* cta + banks */
+.cta{background:var(--green);color:#fff;text-align:center}
+.cta p{max-width:56ch;margin:0 auto 1.8rem;color:#dbece3}
+.banks{padding:3rem 0;background:var(--card);text-align:center}
+.banks p{color:var(--muted);max-width:60ch;margin:0 auto}
+
+/* footer */
+footer{background:var(--ink);color:#c9d6ce;padding:3.5rem 0 2rem}
+footer .cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:2rem}
+footer h4{font-family:var(--display);color:#fff;font-size:1.1rem;margin-bottom:.8rem}
+footer ul{list-style:none;padding:0}
+footer li{padding:.2rem 0}
+footer a{text-decoration:none}
+footer a:hover{color:var(--gold)}
+footer .note{margin-top:2.5rem;padding-top:1.2rem;border-top:1px solid #34473c;font-size:.9rem}
+@media (max-width:900px){
+  .hero .wrap,.record .wrap,.video .wrap{grid-template-columns:1fr}
+  .plans,.contact,.guides,.features{grid-template-columns:1fr}
+  footer .cols{grid-template-columns:1fr 1fr}
+  section{padding:3.2rem 0}
+  .plan>p{min-height:0}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="#">Yegara HOST<small>የጋራ</small></a>
+    <nav aria-label="Main">
+      <ul>
+        <li><a href="#plans">Hosting</a></li>
+        <li><a href="#guides">Guides</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a class="btn" href="#plans">Buy now</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Hosting for Ethiopia’s brilliant businesses.</h1>
+      <p>Effortless web hosting in Ethiopia. Affordable plans, unbeatable features. Build your dream site today.</p>
+      <div class="actions">
+        <a class="btn" href="#plans">Buy now</a>
+        <a class="btn alt" href="#contact">Join Yegara</a>
+      </div>
+    </div>
+    <div class="spot">
+      <span class="tag">Fastest</span>
+      <h3>Premium hosting</h3>
+      <div class="price">6,800 Birr <small>/ year</small></div>
+      <ul class="ticks">
+        <li>Unlimited NVMe storage</li>
+        <li>Unlimited bandwidth</li>
+        <li>Unlimited email accounts</li>
+        <li>com domain included</li>
+      </ul>
+      <a class="btn" href="#plans">Buy now</a>
+    </div>
+  </div>
+</section>
+
+<section class="record">
+  <div class="wrap">
+    <div>
+      <h2>A proven track record</h2>
+      <p>Our clients span a variety of industries. Having worked closely with each, Yegara HOST knows the demands of every one and how best to meet them.</p>
+    </div>
+    <div class="sectors" aria-label="Industries we serve">
+      <span>Financial</span><span>Academic</span><span>Government</span><span>Retail</span><span>Media</span><span>Non-profit</span>
+    </div>
+  </div>
+</section>
+
+<section id="plans">
+  <div class="wrap">
+    <h2>Choose your web hosting plan</h2>
+    <p class="lead">Our plans cater for anyone from one website to unlimited websites. Setup is instant, and our technical support team helps at every step.</p>
+    <div class="plans">
+
+      <article class="plan">
+        <h3>Standard hosting</h3>
+        <p>Blazing fast, budget-friendly shared hosting.</p>
+        <div class="price">3,800 Birr <small>/ year</small></div>
+        <a class="btn" href="#">Buy now</a>
+        <ul class="ticks">
+          <li>Unlimited NVMe storage</li>
+          <li>Unlimited bandwidth</li>
+          <li>Unlimited email accounts</li>
+          <li>.com domain included</li>
+          <li>SSL certificates included</li>
+        </ul>
+        <ul class="specs">
+          <li>Automated daily backups</li>
+          <li>DirectAdmin control panel</li>
+          <li>PHP 8.x and earlier</li>
+          <li>LiteSpeed servers</li>
+          <li>Advanced malware protection</li>
+          <li>300+ apps auto-installer</li>
+          <li>SSH access</li>
+        </ul>
+      </article>
+
+      <article class="plan pop">
+        <span class="badge">Most popular</span>
+        <h3>Managed hosting</h3>
+        <p>Fast, secure and fully managed.</p>
+        <div class="price">4,800 Birr <small>/ year</small></div>
+        <a class="btn" href="#">Buy now</a>
+        <ul class="ticks">
+          <li>Unlimited NVMe storage</li>
+          <li>Unlimited bandwidth</li>
+          <li>Unlimited email accounts</li>
+          <li>.com domain included</li>
+          <li>SSL certificates included</li>
+        </ul>
+        <ul class="specs">
+          <li>Automated daily backups</li>
+          <li>cPanel control panel</li>
+          <li>PHP 8.x and earlier</li>
+          <li>LiteSpeed servers</li>
+          <li>Advanced malware protection</li>
+          <li>300+ apps auto-installer</li>
+          <li>SSH access</li>
+        </ul>
+      </article>
+      <article class="plan fast">
+        <span class="badge">Fastest</span>
+        <h3>Premium hosting</h3>
+        <p>Enhanced resources and higher speed limits for a more responsive site.</p>
+        <div class="price">6,800 Birr <small>/ year</small></div>
+        <a class="btn" href="#">Buy now</a>
+        <ul class="ticks">
+          <li>Unlimited NVMe storage</li>
+          <li>Unlimited bandwidth</li>
+          <li>Unlimited email accounts</li>
+          <li>.com domain included</li>
+          <li>SSL certificates included</li>
+        </ul>
+        <ul class="specs">
+          <li>Automated daily backups</li>
+          <li>cPanel control panel</li>
+          <li>PHP 8.x and earlier</li>
+          <li>LiteSpeed servers</li>
+          <li>Advanced malware protection</li>
+          <li>300+ apps auto-installer</li>
+          <li>SSH access</li>
+        </ul>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<section class="video">
+  <div class="wrap">
+    <div>
+      <h2>It takes 10 minutes</h2>
+      <p>Watch how to order. See how easy it is to have your own website in just a few minutes.</p>
+      <a class="btn" href="#plans">Buy now</a>
+    </div>
+    <!-- Replace the button with your video embed (YouTube iframe or <video>) -->
+    <div class="player" role="button" tabindex="0" aria-label="Play the how-to-order video"><span></span></div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <h2>Have a question? Talk to us</h2>
+    <p class="lead">If you need more information or support on your account, talk to a member of our team today.</p>
+    <div class="contact">
+      <div>
+        <h3>Community</h3>
+        <p>Ask our community for advice, and share experience and knowledge.</p>
+        <a class="btn" href="#">Ask</a>
+      </div>
+      <div>
+        <h3>Call</h3>
+        <p>Get in touch with customer support for assistance.</p>
+        <strong><a href="tel:+251960171717">0960 17 17 17</a></strong>
+      </div>
+      <div>
+        <h3>Chat</h3>
+        <p>Chat with us on Telegram for information or support.</p>
+        <a class="btn" href="https://t.me/yegarawebhost">Chat</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="guides" style="padding-top:0">
+  <div class="wrap">
+    <h2>Everything you need, from .com name to unlimited support</h2>
+    <p class="lead">Spend your time on your next great idea. Your website name, the support, the server: consider it done.</p>
+    <div class="guides">
+      <a href="#">
+        <h3>How to install WordPress in one click</h3>
+        <p>Step by step, from logging into cPanel to completing your WordPress setup.</p>
+        <span class="who">Daniel S.<small>Technical Consultant</small></span>
+      </a>
+      <a href="#">
+        <h3>How to create an email account in DirectAdmin</h3>
+        <p>Log in, open Email Manager, choose Email Accounts, then click Create Account.</p>
+        <span class="who">Hailu G.<small>Client Relations Manager</small></span>
+      </a>
+      <a href="#">
+        <h3>Managing your VPS</h3>
+        <p>Common issues you may run into and how to resolve them from your Yegara dashboard.</p>
+        <span class="who">Ibrahim G.<small>Founder &amp; CEO</small></span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2>Frequently asked questions</h2>
+    <p class="lead">If you don’t find what you’re looking for, contact our support team.</p>
+    <details>
+      <summary>How can disk space be unlimited?</summary>
+      <p>Because we run our platform on cloud providers, we can keep adding server space. As long as your disk space is used for websites, we won’t limit your usage.</p>
+    </details>
+    <details>
+      <summary>Can I pay using my mobile?</summary>
+      <p>Yes. Pay with mobile banking by transferring to the bank account you receive when you place the order.</p>
+   </details>
+    <details>
+      <summary>Is WordPress included?</summary>
+      <p>Yes. Install WordPress, Joomla, Drupal, Laravel and 300+ other web applications in a few clicks with the Softaculous auto-installer.</p>
+    </details>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Features, benefits and advanced features</h2>
+    <p class="lead">A range of features that make your online journey seamless.</p>
+    <div class="features">
+      <div><h3>Unlimited resources</h3><p>Build your sites without limits on a feature-rich unlimited hosting platform.</p></div>
+      <div><h3>Secure email</h3><p>Read email on the go with the built-in webmail client, and give staff their own direct access.</p></div>
+      <div><h3>Secure SSL certificates</h3><p>Install a fully validated SSL certificate and protect your website with HTTPS.</p></div>
+      <div><h3>Daily backups</h3><p>Full account backups every day, stored in a different location and powered by JetBackup.</p></div>
+      <div><h3>WordPress auto-installer</h3><p>Install and manage WordPress and 300+ other applications in cPanel with Softaculous.</p></div>
+      <div><h3>Positive support</h3><p>Friendly, fast support that is always here and always happy to help.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <h2>Join Yegara HOST today</h2>
+    <p>Ethiopia’s expert web hosting. Polite, knowledgeable and fast support, always ready to help.</p>
+    <a class="btn" href="#plans">Order now</a>
+  </div>
+</section>
+
+<section class="banks">
+  <div class="wrap">
+    <p>We accept payment through Ethiopian banks. Use mobile banking, internet banking or make a cash deposit.</p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="cols">
+      <div>
+        <h4>Yegara (የጋራ) Web Host</h4>
+        <p>Power your Ethiopian website with unlimited resources, free security and backups.</p>
+      </div>
+      <div>
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://facebook.com/yegarawebhost">Facebook: @yegarawebhost</a></li>
+          <li><a href="https://t.me/yegarawebhost">Telegram: @yegarawebhost</a></li>
+          <li><a href="mailto:info@yegara.com">info@yegara.com</a></li>
+          <li><a href="tel:+251960171717">0960 17 17 17</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Services</h4>
+        <ul>
+          <li><a href="#plans">Shared hosting</a></li>
+          <li><a href="#">Cloud VPS (on sale)</a></li>
+          <li><a href="#">Domain name registration</a></li>
+          <li><a href="#">Free domain</a></li>
+          <li><a href="#">Free hosting</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Resources</h4>
+        <ul>
+          <li><a href="#plans">Price</a></li>
+          <li><a href="#plans">Compare packages</a></li>
+          <li><a href="#">Designers list</a></li>
+          <li><a href="#">How to register</a></li>
+          <li><a href="#">Terms &amp; conditions</a></li>
+          <li><a href="#">What is my IP</a></li>
+        </ul>
+      </div>
+    </div>
+    <p class="note">© Yegara HOST. All rights reserved.</p>
+  </div>
+</footer>
+
+</body>
+</html>
